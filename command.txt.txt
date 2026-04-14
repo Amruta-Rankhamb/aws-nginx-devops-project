@@ -1,0 +1,37 @@
+# ================================
+# AWS EC2 Nginx Deployment Project
+# ================================
+
+# 1. Connect to EC2 from local machine
+ssh -i "New1.pem" ubuntu@ec2-15-206-167-134.ap-south-1.compute.amazonaws.com
+
+# 2. Update system packages
+sudo apt update -y
+sudo apt upgrade -y
+
+# 3. Install Nginx
+sudo apt install nginx -y
+
+# 4. Start Nginx service
+sudo systemctl start nginx
+
+# 5. Enable Nginx on boot
+sudo systemctl enable nginx
+
+# 6. Check Nginx status
+systemctl status nginx
+
+# 7. Navigate to web directory
+cd /var/www/html
+
+# 8. Remove default Nginx page
+sudo rm index.nginx-debian.html
+
+# 9. Create custom website
+sudo nano index.html
+
+# (Paste your HTML code here)
+
+# 10. Verify website
+# Open browser:
+# http://15.206.167.134
